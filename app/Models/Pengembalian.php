@@ -90,7 +90,7 @@ class Pengembalian {
 
             $this->db->prepare("UPDATE pengembalian SET STATUS_PENGEMBALIAN = 'Dikembalikan', TANGGAL_KEMBALI = CURDATE() WHERE ID_PENGEMBALIAN = ?")
                      ->execute([$idPengembalian]);
-            $this->db->prepare("UPDATE detail_peminjaman SET DETAIL_STATUS = 'Dikembalikan' WHERE ID_DETAIL = ?")
+            $this->db->prepare("UPDATE detail_peminjaman SET DETAIL_STATUS = 'dikembalikan' WHERE ID_DETAIL = ?")
                      ->execute([$row['ID_DETAIL']]);
             $this->db->prepare('UPDATE buku SET STOK_BUKU = STOK_BUKU + 1 WHERE ID_BUKU = ?')
                      ->execute([$row['ID_BUKU']]);
