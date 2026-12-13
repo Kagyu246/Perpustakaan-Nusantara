@@ -1,6 +1,6 @@
 // URL API dihitung dari lokasi file app.js, sehingga frontend dan backend
 // tetap terhubung walaupun nama folder proyek di htdocs berbeda.
-const API_BASE = new URL("../../public/", document.currentScript.src).href;
+const API_BASE = new URL("../../", document.currentScript.src).href;
 const API = (path) => new URL(path.replace(/^\//, ""), API_BASE).href;
 let BOOKS = [];
 let CATEGORIES = [];
