@@ -301,9 +301,18 @@ async function initLoanHistory() {
       const status = request?.STATUS_PENGEMBALIAN || r.DETAIL_STATUS || r.STATUS_PEMINJAMAN || "Menunggu";
       const due = r.TANGGAL_JATUH_TEMPO || "-";
       let action = "-";
-      if (request?.STATUS_PENGEMBALIAN === "Menunggu Konfirmasi") action = '<span class="badge b-wait">Menunggu konfirmasi petugas</span>';
-      else if (request?.STATUS_PENGEMBALIAN === "Dikembalikan" || r.DETAIL_STATUS === "Dikembalikan") action = '<span class="badge b-done">Selesai</span>';
-      else if (["Dipinjam", "Aktif"].includes(r.DETAIL_STATUS)) action = `<button class="btn small" data-return-request="${r.ID_DETAIL}">Ajukan pengembalian</button>`;
+      if (request?.STATUS_PENGEMBALIAN === "Menunggu Konfirmasi") {
+      action = '<span class="badge b-wait">Menunggu konfirmasi petugas</span>';
+      }
+      else if (
+      request?.STATUS_PENGEMBALIAN === "Dikembalikan" ||
+      String(r.DETAIL_STATUS).toLowerCase() === "dikembalikan"
+      ) {
+      action = '<span class="badge b-done">Selesai</span>';
+      }
+      else if (["dipinjam", "aktif"].includes(String(r.DETAIL_STATUS).toLowerCase())) {
+      action = `<button class="btn small" data-return-request="${r.ID_DETAIL}">Ajukan pengembalian</button>`;
+      }
       return `<tr data-status="${status}"><td><strong>${r.JUDUL_BUKU}</strong><br>PJM-${r.ID_PEMINJAMAN}</td><td>${due}</td><td>${status}</td><td>${action}</td></tr>`;
     }).join("") : '<tr><td colspan="4">Belum ada peminjaman.</td></tr>';
     body.querySelectorAll("[data-return-request]").forEach(button => button.onclick = async () => {
