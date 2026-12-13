@@ -36,8 +36,6 @@ class Pengembalian {
             );
             $insert->execute([$idDetail]);
             $id = (int)$this->db->lastInsertId();
-            $this->db->prepare("UPDATE detail_peminjaman SET DETAIL_STATUS = 'Menunggu Konfirmasi' WHERE ID_DETAIL = ?")
-                     ->execute([$idDetail]);
             $this->db->commit();
             return $id;
         } catch (Throwable $e) {
