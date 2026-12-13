@@ -95,10 +95,10 @@ class Pengembalian {
             $this->db->prepare('UPDATE buku SET STOK_BUKU = STOK_BUKU + 1 WHERE ID_BUKU = ?')
                      ->execute([$row['ID_BUKU']]);
 
-            $cek = $this->db->prepare("SELECT COUNT(*) FROM detail_peminjaman WHERE ID_PEMINJAMAN = ? AND DETAIL_STATUS <> 'Dikembalikan'");
+            $cek = $this->db->prepare("SELECT COUNT(*) FROM detail_peminjaman WHERE ID_PEMINJAMAN = ? AND DETAIL_STATUS <> 'dikembalikan'");
             $cek->execute([$row['ID_PEMINJAMAN']]);
             if ((int)$cek->fetchColumn() === 0) {
-                $this->db->prepare("UPDATE peminjaman SET STATUS_PEMINJAMAN = 'Dikembalikan' WHERE ID_PEMINJAMAN = ?")
+                $this->db->prepare("UPDATE peminjaman SET STATUS_PEMINJAMAN = 'aktif' WHERE ID_PEMINJAMAN = ?")
                          ->execute([$row['ID_PEMINJAMAN']]);
             }
             $this->db->commit();
