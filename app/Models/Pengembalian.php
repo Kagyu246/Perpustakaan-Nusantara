@@ -17,9 +17,12 @@ class Pengembalian {
             $q->execute([$idDetail, $idUser]);
             $detail = $q->fetch();
             if (!$detail) throw new RuntimeException('Data peminjaman tidak ditemukan.');
-            if ($detail['DETAIL_STATUS'] === 'Dikembalikan') throw new RuntimeException('Buku sudah dikembalikan.');
-            if (!in_array($detail['DETAIL_STATUS'], ['Dipinjam', 'Aktif'], true)) {
-                throw new RuntimeException('Peminjaman belum aktif atau sedang dalam proses pengembalian.');
+            if ($detail['DETAIL_STATUS'] === 'dikembalikan') {
+            throw new RuntimeException('Buku sudah dikembalikan.');
+            }
+
+            if ($detail['DETAIL_STATUS'] !== 'dipinjam') {
+            throw new RuntimeException('Peminjaman belum aktif atau sedang dalam proses pengembalian.');
             }
 
             $cek = $this->db->prepare('SELECT ID_PENGEMBALIAN, STATUS_PENGEMBALIAN FROM pengembalian WHERE ID_DETAIL = ?');
