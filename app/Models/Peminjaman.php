@@ -19,7 +19,7 @@ class Peminjaman {
 
             $pinjam = $this->db->prepare(
                 "INSERT INTO peminjaman (ID_USER, TANGGAL_PINJAM, STATUS_PEMINJAMAN)
-                 VALUES (?, CURDATE(), 'Diproses')"
+                 VALUES (?, CURDATE(), 'aktif')"
             );
             $pinjam->execute([$idUser]);
             $idPeminjaman = (int)$this->db->lastInsertId();
@@ -27,7 +27,7 @@ class Peminjaman {
             $detail = $this->db->prepare(
                 "INSERT INTO detail_peminjaman
                  (ID_PEMINJAMAN, ID_BUKU, TANGGAL_JATUH_TEMPO, DETAIL_STATUS)
-                 VALUES (?, ?, DATE_ADD(CURDATE(), INTERVAL 7 DAY), 'Dipinjam')"
+                 VALUES (?, ?, DATE_ADD(CURDATE(), INTERVAL 7 DAY), 'dipinjam')"
             );
             $detail->execute([$idPeminjaman, $idBuku]);
 
